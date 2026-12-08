@@ -239,7 +239,7 @@
   };
 
   /* ------------------------------------------------------------------ */
-  /* Poser-Karte Abverkauf (99 × 210 mm, 3 Stück auf A4 quer)            */
+  /* Poser-Karte Abverkauf (90 × 170 mm, 3 Stück auf A4 quer)            */
   /* Zum Laminieren und Aufhängen am Haken; Ware liegt im Lager.         */
   /* Preise werden von Hand eingetragen (manualPrice).                   */
   /* ------------------------------------------------------------------ */
@@ -262,28 +262,28 @@
     short: 'Poser',
     format: 'Poser-Karte',
     group: 'Weitere',
-    width: 99,
-    height: 210,
+    width: 90,
+    height: 170,
     manualPrice: true,
     poser: true,
     twoLineName: true,
-    description: 'Hängekarte für Altware im Lager: großes Banner, Foto, alter und neuer Preis (von Hand), OVP/Ausstellungsstück. 3 Stück pro A4 quer – laminieren und aufhängen.',
+    description: 'Hängekarte für Altware im Lager: großes Banner, Foto, alter und neuer Preis (von Hand), OVP/Ausstellungsstück. 3 Stück pro A4 quer, 9 × 17 cm – laminieren und aufhängen.',
     sample: {
       brand: 'SAMSUNG', name: 'Galaxy S24 128 GB Onyx Black', nameTwoLines: true, artnr: '15000000000', price: 549, wasPrice: 799, banner: 'ABVERKAUF',
       condition: 'ovp', bullets: ['6,2" Dynamic AMOLED 2X, 120 Hz', '50 MP Triple-Kamera', '128 GB Speicher, 8 GB RAM'],
       imageUrl: '', logoUrl: '',
     },
     fields: {
-      banner: { label: 'Banner', x: 0, y: 17, w: 99, h: 38 },
-      cond: { label: 'OVP / Ausstellungsstück', x: 5, y: 57.5, w: 60, h: 7 },
-      image: { label: 'Produktfoto', x: 8, y: 66, w: 83, h: 56 },
-      badge: { label: 'Ersparnis', x: 64, y: 48, w: 33, h: 33 },
-      logo: { label: 'Herstellerlogo', x: 6, y: 124, w: 42, h: 9 },
-      name: { label: 'Artikelname', x: 6, y: 134, w: 87, h: 12.4 },
-      bullets: { label: 'Eigenschaften', x: 6, y: 147.5, w: 87, h: 17 },
-      price: { label: 'Preis', x: 3, y: 167, w: 93, h: 28.5 },
-      artnr: { label: 'Artikelnummer', x: 50, y: 206.4, w: 32, h: 2.4 },
-      qr: { label: 'QR-Code', x: 84.5, y: 197.5, w: 11, h: 11 },
+      banner: { label: 'Banner', x: 0, y: 13.5, w: 90, h: 31 },
+      cond: { label: 'OVP / Ausstellungsstück', x: 4.5, y: 46, w: 56, h: 6 },
+      image: { label: 'Produktfoto', x: 7, y: 53.5, w: 76, h: 42 },
+      badge: { label: 'Ersparnis', x: 59, y: 38, w: 28, h: 28 },
+      logo: { label: 'Herstellerlogo', x: 5, y: 97, w: 36, h: 7.5 },
+      name: { label: 'Artikelname', x: 5, y: 105.2, w: 80, h: 10.6 },
+      bullets: { label: 'Eigenschaften', x: 5, y: 116.6, w: 80, h: 13.6 },
+      price: { label: 'Preis', x: 3, y: 131.5, w: 84, h: 25.2 },
+      artnr: { label: 'Artikelnummer', x: 42, y: 166.4, w: 32, h: 2.1 },
+      qr: { label: 'QR-Code', x: 77.2, y: 158.4, w: 10.4, h: 10.4 },
     },
     render(tag, opts = {}) {
       const d = tag.data || {};
@@ -293,7 +293,7 @@
       const pct = was ? savingsPercent(d.price, was) : null;
       const saved = was ? Math.round((was - d.price) * 100) / 100 : 0;
       const cond = CONDITION[d.condition] || null;
-      const bullets = (d.bullets || []).filter((b) => String(b).trim()).slice(0, 4);
+      const bullets = (d.bullets || []).filter((b) => String(b).trim()).slice(0, 3);
       const logoSrc = logoSrcFor(d, base);
       const img = d.imageData || (d.imageUrl ? base + '/api/img?photo=1&url=' + encodeURIComponent(d.imageUrl) : '');
       const qrSrc = d.qrUrl ? base + '/api/qr?text=' + encodeURIComponent(d.qrUrl) : '';
@@ -301,20 +301,20 @@
       const banner = esc(d.banner != null && d.banner !== '' ? d.banner : 'ABVERKAUF');
       const sub = esc(d.bannerSub != null ? d.bannerSub : 'Nur solange Vorrat reicht');
       return `
-<div class="pt pt-poser" data-template="poser" style="width:99mm;height:210mm">
+<div class="pt pt-poser" data-template="poser" style="width:90mm;height:170mm">
   <div class="pt-po-tab">
     <svg class="pt-po-hole" viewBox="0 0 40 12"><circle cx="20" cy="4.2" r="3.6"/><rect x="5" y="5.6" width="30" height="4.2" rx="2.1"/></svg>
     <div class="pt-po-holetxt">zum Aufhängen hier lochen</div>
   </div>
   <div class="pt-f pt-po-banner" data-field="banner" style="${pos('banner')}">
-    <svg viewBox="0 0 99 38" preserveAspectRatio="none" class="pt-po-banner-bg">
+    <svg viewBox="0 0 90 31" preserveAspectRatio="none" class="pt-po-banner-bg">
       <defs>
         <linearGradient id="poG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8a00"/><stop offset=".55" stop-color="#f4511e"/><stop offset="1" stop-color="#d50015"/></linearGradient>
         <pattern id="poS" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"><rect width="1.4" height="4" fill="#fff" opacity=".09"/></pattern>
       </defs>
-      <path d="M0 0H99V29L0 37Z" fill="url(#poG)"/>
-      <path d="M0 0H99V29L0 37Z" fill="url(#poS)"/>
-      <path d="M0 37L99 29V31.2L0 39.2Z" fill="#1d1d1b" opacity=".85"/>
+      <path d="M0 0H90V23.5L0 30Z" fill="url(#poG)"/>
+      <path d="M0 0H90V23.5L0 30Z" fill="url(#poS)"/>
+      <path d="M0 30L90 23.5V25.3L0 31.8Z" fill="#1d1d1b" opacity=".85"/>
     </svg>
     <div class="pt-po-btxt pt-fit1"><span>${banner}</span></div>
     <div class="pt-po-bsub">${sub}</div>
@@ -322,14 +322,14 @@
   ${cond ? `<div class="pt-f pt-po-cond ${cond.cls}" data-field="cond" style="${pos('cond')}"><span class="pt-po-cdot"></span>${cond.text}</div>` : ''}
   <div class="pt-f pt-po-img" data-field="image" style="${pos('image')}">${img ? `<img src="${img}" alt="">` : '<span class="pt-ph">Produktfoto</span>'}</div>
   ${pct >= 1 ? `<div class="pt-f pt-po-badge" data-field="badge" style="${pos('badge')}">
-    <svg viewBox="0 0 33 33"><path d="${starburst(16.5, 16.5, 16.3, 13.6, 18)}" fill="#fff"/><path d="${starburst(16.5, 16.5, 15.2, 12.6, 18)}" fill="#e3000f"/></svg>
+    <svg viewBox="0 0 28 28"><path d="${starburst(14, 14, 13.9, 11.6, 18)}" fill="#fff"/><path d="${starburst(14, 14, 12.9, 10.7, 18)}" fill="#e3000f"/></svg>
     <div class="pt-po-badge-t"><b>−${pct}%</b><span>${saved >= 1 ? esc(euro(saved)) + ' gespart' : 'gespart'}</span></div>
   </div>` : ''}
   <div class="pt-f pt-logo" data-field="logo" style="${pos('logo')}">${logoSrc ? `<img src="${logoSrc}" alt="">` : (d.brand ? `<span class="pt-po-brand">${esc(d.brand)}</span>` : '<span class="pt-ph">Logo</span>')}</div>
   <div class="pt-f pt-po-name pt-fitn" data-field="name" style="${pos('name')}">${esc(d.name || '')}</div>
   <div class="pt-f pt-po-bul pt-fitn" data-field="bullets" style="${pos('bullets')}"><ul>${bullets.map((b) => `<li>${esc(b)}</li>`).join('')}</ul></div>
   <div class="pt-po-panel"></div>
-  <div class="pt-f pt-price" data-field="price" data-price="${d.price > 0 ? Number(d.price).toFixed(2) : ''}"${was ? ` data-was="${Number(was).toFixed(2)}"` : ''} data-pfont="27" data-pcx="50" data-pbase="25.2" style="${pos('price')}"></div>
+  <div class="pt-f pt-price" data-field="price" data-price="${d.price > 0 ? Number(d.price).toFixed(2) : ''}"${was ? ` data-was="${Number(was).toFixed(2)}"` : ''} data-pfont="24" data-pcx="45" data-pbase="22.3" style="${pos('price')}"></div>
   <div class="pt-po-foot">
     <svg class="pt-po-box" viewBox="0 0 24 24"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z M3 7.5 12 12l9-4.5 M12 12v9"/></svg>
     <div class="pt-po-ftxt"><b>Ware im Lager</b><span>Bitte beim Personal fragen</span></div>

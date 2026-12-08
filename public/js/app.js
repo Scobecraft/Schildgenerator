@@ -733,8 +733,15 @@
         <div class="btn-row" style="margin:-2px 0 10px">
           ${['ABVERKAUF', 'RESTPOSTEN', 'SONDERPREIS', 'LETZTE CHANCE'].map((b) => `<button class="btn btn-sm" type="button" data-do="bannerPreset" data-val="${b}">${b}</button>`).join('')}
         </div>
-        <label class="ed-field"><span>Produktfoto ${d.imageUrl ? '<span class="pill pill-ok">von expert.de</span>' : ''}</span>
-          <input type="url" data-k="imageUrl" value="${esc(d.imageUrl || '')}" placeholder="wird beim Laden von expert.de übernommen"></label>
+        <div class="ed-field"><span>Produktfoto ${d.imageData ? '<span class="pill">eigenes Foto</span>' : d.imageUrl ? '<span class="pill pill-ok">von expert.de</span>' : '<span class="pill">keins</span>'}</span>
+          <div class="photo-prev">${d.imageData ? `<img src="${d.imageData}" alt="">` : d.imageUrl ? `<img src="/api/img?photo=1&url=${encodeURIComponent(d.imageUrl)}" alt="">` : '<span class="muted">Kein Foto – beim Laden von expert.de wird es automatisch übernommen, sonst hier hochladen.</span>'}</div>
+          <div class="btn-row">
+            <label class="btn btn-sm btn-primary"><input type="file" accept="image/*" hidden data-do="photoUpload">${d.imageData || d.imageUrl ? 'Anderes Foto hochladen' : 'Foto hochladen'}</label>
+            ${d.imageData && d.imageUrl ? '<button class="btn btn-sm" type="button" data-do="photoExpert">Foto von expert.de verwenden</button>' : ''}
+            ${d.imageData || d.imageUrl ? '<button class="btn btn-sm" type="button" data-do="photoRemove">Foto entfernen</button>' : ''}
+          </div>
+          <div class="uvp-note" style="margin:6px 0 0">Tipp: am Handy direkt mit der Kamera fotografieren. JPG, PNG oder WebP – wird automatisch verkleinert.</div>
+        </div>
       </section>`;
   }
 
@@ -913,6 +920,10 @@
     } else if (a === 'condition') {
       t.data.condition = b.dataset.val || '';
       save(); renderStage(); renderEditor();
+    } else if (a === 'photoExpert') {
+      t.data.imageData = ''; save(); renderStage(); renderEditor();
+    } else if (a === 'photoRemove') {
+      t.data.imageData = ''; t.data.imageUrl = ''; save(); renderStage(); renderEditor();
     } else if (a === 'bannerPreset') {
       t.data.banner = b.dataset.val;
       save(); renderStage(); renderEditor();
@@ -950,6 +961,14 @@
     const inp = e.target;
     const a = inp.dataset.do;
     const t = selected();
+    if (t && a === 'photoUpload' && inp.files[0]) {
+      try {
+        t.data.imageData = await shrinkPhoto(inp.files[0]);
+        save(); renderStage(); renderEditor();
+        toast('Foto übernommen.', 'ok');
+      } catch (err) { toast('Foto konnte nicht gelesen werden: ' + err.message, 'err'); }
+      return;
+    }
     if (!t || !(a === 'logoBrand' || a === 'logoOnly') || !inp.files[0]) return;
     const file = inp.files[0];
     if (file.type !== 'image/png') { toast('Bitte nur PNG-Dateien verwenden.', 'err'); return; }
@@ -971,6 +990,22 @@
       toast('Logo gespeichert und für alle Artikel dieser Marke übernommen.', 'ok');
     } catch (err) { toast(err.message, 'err'); }
   });
+
+  // Foto verkleinern (max. 1400 px lange Seite), damit Sets klein bleiben; Transparenz bleibt bei PNG/WebP erhalten
+  async function shrinkPhoto(file) {
+    if (!/^image\//.test(file.type)) throw new Error('keine Bilddatei');
+    const url = await readFile(file);
+    const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => rej(new Error('Format wird nicht unterstützt')); i.src = url; });
+    const max = 1400;
+    const k = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+    const c = document.createElement('canvas');
+    c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+    const ctx = c.getContext('2d');
+    const alpha = /png|webp/.test(file.type);
+    if (!alpha) { ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height); }
+    ctx.drawImage(img, 0, 0, c.width, c.height);
+    return alpha ? c.toDataURL('image/webp', 0.86) : c.toDataURL('image/jpeg', 0.85);
+  }
 
   function readFile(file) {
     return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(file); });

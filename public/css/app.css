@@ -386,3 +386,5 @@ body, .topbar, .panel, .card, .tag-item, .btn, textarea, input, select, .stage-t
 .offer-box .btn { align-self: flex-start; }
 .offer-toggle b { color: #e3000f; }
 .tag-was { color: #e3000f; font-weight: 500; font-size: .85em; }
+.photo-prev { height: 120px; border: 1px solid var(--line); border-radius: 10px; background: #fff; display: flex; align-items: center; justify-content: center; padding: 8px; margin-bottom: 8px; text-align: center; font-size: 12px; }
+.photo-prev img { max-width: 100%; max-height: 100%; object-fit: contain; }

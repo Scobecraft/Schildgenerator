@@ -119,11 +119,12 @@ Vorlagen liegen in `public/js/templates.js` (Aufbau) und `public/css/tag.css` (A
 
 ### Poser-Karte · Abverkauf
 
-Hängekarte (99 × 210 mm, 3 Stück pro A4 quer) für Altware, die im Lager liegt – ausdrucken, laminieren, lochen und an den Haken hängen.
+Hängekarte (9 × 17 cm, 3 Stück pro A4) für Altware, die im Lager liegt – ausdrucken, laminieren, lochen und an den Haken hängen.
 Großes Banner (Text frei oder per Knopf: ABVERKAUF, RESTPOSTEN, SONDERPREIS, LETZTE CHANCE), Ersparnis-Stern, Produktfoto von expert.de,
 Name, Eigenschaften, **alter Preis durchgestrichen + neuer Preis**, Fuß „Ware im Lager – bitte beim Personal fragen“ mit QR-Code.
 - Preise werden bei dieser Vorlage **nur von Hand** eingetragen – nie von expert.de geholt, geändert oder vom Preis-Wächter geprüft.
 - **Zustand** zum Antippen im Editor: Originalverpackt / Ausstellungsstück / keine Angabe.
+- **Produktfoto:** kommt automatisch von expert.de; sonst im Editor **Foto hochladen** (am Handy direkt mit der Kamera). Wird automatisch verkleinert.
 
 ### Vorlagen aus dem bisherigen Schild-System
 
