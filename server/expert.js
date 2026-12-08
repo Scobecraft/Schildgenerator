@@ -120,6 +120,11 @@ function extractInPage() {
     brandLogoRaw: logo,
     domLogo,
     domPrice: domPrice.replace(/\s+/g, ' ').trim(),
+    // Produktbild (für Poser-Karten): Hauptbild aus den Seitendaten
+    productImage: (() => {
+      const m = a.primaryImage ? data['medium/id=' + a.primaryImage] : null;
+      return m && m.originalData && m.mediumType === 'Image' ? 'https://cdn.expert.de/' + String(m.originalData).replace(/^\/+/, '') : null;
+    })(),
   };
 }
 
@@ -254,6 +259,7 @@ async function lookupInternal(query) {
       manufacturer: info.manufacturer,
       brand: info.brandName,
       logoUrl: logo || null,
+      imageUrl: info.productImage || null,
       price,
       priceInfo: {
         storeId: priceJson.store,

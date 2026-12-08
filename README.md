@@ -117,6 +117,14 @@ Vorlagen liegen in `public/js/templates.js` (Aufbau) und `public/css/tag.css` (A
 | **Preisschiene** | 100 × 39 mm | Herstellerlogo, EAN-Barcode, „expert“ senkrecht, Warengruppe, Name, Preis |
 | **Quer Groß** | 105 × 78 mm | Logo, Art.Nr. und Eigenschaften links; Warengruppe, Name, UVP-Box (nebeneinander) und Preis rechts |
 
+### Poser-Karte · Abverkauf
+
+Hängekarte (99 × 210 mm, 3 Stück pro A4 quer) für Altware, die im Lager liegt – ausdrucken, laminieren, lochen und an den Haken hängen.
+Großes Banner (Text frei oder per Knopf: ABVERKAUF, RESTPOSTEN, SONDERPREIS, LETZTE CHANCE), Ersparnis-Stern, Produktfoto von expert.de,
+Name, Eigenschaften, **alter Preis durchgestrichen + neuer Preis**, Fuß „Ware im Lager – bitte beim Personal fragen“ mit QR-Code.
+- Preise werden bei dieser Vorlage **nur von Hand** eingetragen – nie von expert.de geholt, geändert oder vom Preis-Wächter geprüft.
+- **Zustand** zum Antippen im Editor: Originalverpackt / Ausstellungsstück / keine Angabe.
+
 ### Vorlagen aus dem bisherigen Schild-System
 
 20 weitere Vorlagen stammen aus dem PDF des bisherigen Systems. Name = **Format · Kopf**, Kürzel = Format + Kopf-Buchstabe:

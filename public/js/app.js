@@ -414,9 +414,11 @@
         name: t.data.nameTwoLines ? (r.name || '') : shortenName(r.name || ''),
         artnr: r.webcode || '',
         bullets: r.bullets || [],
-        price: r.price,
+        // Vorlagen mit Handpreis (Poser-Karte): Preis nie automatisch setzen
+        ...(tpl(t).manualPrice ? {} : { price: r.price }),
         qrUrl: r.qrUrl || '',
         logoUrl: r.logoUrl || '',
+        imageUrl: r.imageUrl || '',
       });
       if (r.logoSource !== 'library') t.data.logoData = t.data.logoData || '';
       t.meta = {
@@ -698,6 +700,44 @@
       </div>`;
   }
 
+  // Poser-Karte: Preise von Hand, Zustand zum Antippen, Banner-Text, Foto
+  function poserBlock(t) {
+    const d = t.data;
+    const c = d.condition || '';
+    const bad = d.wasPrice != null && d.price != null && !(d.wasPrice > d.price);
+    const segBtn = (val, label) => `<button type="button" class="${c === val ? 'on' : ''}" data-do="condition" data-val="${val}" aria-pressed="${c === val}">${label}</button>`;
+    return `
+      <section class="ed-section">
+        <h3>Preis <span class="pill">von Hand</span></h3>
+        <div class="ed-grid">
+          <label class="ed-field"><span>Alter Preis (€) <span class="muted" style="font-weight:400">wird durchgestrichen</span></span>
+            <input type="number" step="0.01" min="0" data-k="wasPrice" value="${d.wasPrice != null ? d.wasPrice : ''}" placeholder="z. B. 799"></label>
+          <label class="ed-field"><span>Neuer Preis (€)</span>
+            <input type="number" step="0.01" min="0" data-k="price" value="${d.price != null ? d.price : ''}" placeholder="z. B. 549"></label>
+        </div>
+        ${bad ? '<div class="warn-box">Der alte Preis muss höher sein als der neue – sonst wird er nicht angezeigt.</div>' : ''}
+        <div class="uvp-note" style="margin:0">Bei dieser Vorlage werden Preise nie automatisch von expert.de geholt oder geändert.</div>
+      </section>
+      <section class="ed-section">
+        <h3>Zustand</h3>
+        <div class="seg seg-cond" role="group" aria-label="Zustand">
+          ${segBtn('ovp', 'Originalverpackt')}${segBtn('ausstellung', 'Ausstellungsstück')}${segBtn('', 'Keine Angabe')}
+        </div>
+      </section>
+      <section class="ed-section">
+        <h3>Banner &amp; Foto</h3>
+        <div class="ed-grid">
+          <label class="ed-field"><span>Banner-Text</span><input type="text" data-k="banner" value="${esc(d.banner != null ? d.banner : 'ABVERKAUF')}" placeholder="ABVERKAUF"></label>
+          <label class="ed-field"><span>Unterzeile</span><input type="text" data-k="bannerSub" value="${esc(d.bannerSub != null ? d.bannerSub : 'Nur solange Vorrat reicht')}"></label>
+        </div>
+        <div class="btn-row" style="margin:-2px 0 10px">
+          ${['ABVERKAUF', 'RESTPOSTEN', 'SONDERPREIS', 'LETZTE CHANCE'].map((b) => `<button class="btn btn-sm" type="button" data-do="bannerPreset" data-val="${b}">${b}</button>`).join('')}
+        </div>
+        <label class="ed-field"><span>Produktfoto ${d.imageUrl ? '<span class="pill pill-ok">von expert.de</span>' : ''}</span>
+          <input type="url" data-k="imageUrl" value="${esc(d.imageUrl || '')}" placeholder="wird beim Laden von expert.de übernommen"></label>
+      </section>`;
+  }
+
   // Angebot: Originalpreis durchgestrichen neben dem Angebotspreis
   function offerBlock(t) {
     const d = t.data;
@@ -786,14 +826,14 @@
         <label class="ed-field"><span>Marke (als Text, z. B. beim Blister)</span><input type="text" data-k="brand" value="${esc(d.brand || '')}"></label>
         <label class="ed-field"><span>Eigenschaften <span class="muted" style="font-weight:400">eine pro Zeile</span></span><textarea rows="5" data-k="bullets" style="font-family:inherit;font-size:13px">${esc((d.bullets || []).join('\n'))}</textarea></label>
       </section>
-      <section class="ed-section">
+      ${T.poser ? poserBlock(t) : `<section class="ed-section">
         <h3>Preis</h3>
         <label class="ed-field"><span>Preis (€) ${m.fetchedPrice != null ? (priceChanged ? '<span class="pill pill-warn">manuell geändert</span>' : '<span class="pill pill-ok">expert.de Asbach</span>') : ''}</span>
           <input type="number" step="0.01" min="0" data-k="price" value="${d.price != null ? d.price : ''}"></label>
         ${priceChanged ? `<div class="warn-box">Abweichung vom Marktpreis auf expert.de (${euro(m.fetchedPrice)}).</div>` : ''}
         ${offerBlock(t)}
         ${uvpBlock(t)}
-      </section>
+      </section>`}
       <section class="ed-section">
         <h3>Logo &amp; QR-Code</h3>
         ${logoBlock(t)}
@@ -836,7 +876,19 @@
   });
   $('#editor').addEventListener('change', (e) => {
     const k = e.target.dataset.k;
-    if (k === 'price' || k === 'uvp' || k === 'wasPrice') renderEditor();
+    if (k === 'price' || k === 'uvp' || k === 'wasPrice') {
+      // Erst neu zeichnen, wenn der Fokus im nächsten Feld angekommen ist – und ihn dort wiederherstellen
+      setTimeout(() => {
+        const a = document.activeElement;
+        const ak = a && a.closest && a.closest('#editor') ? a.dataset.k : null;
+        const sel = ak && typeof a.selectionStart === 'number' ? [a.selectionStart, a.selectionEnd] : null;
+        renderEditor();
+        if (ak) {
+          const n = $(`#editor [data-k="${ak}"]`);
+          if (n) { n.focus(); if (sel) try { n.setSelectionRange(sel[0], sel[1]); } catch (_) { /* number-Felder */ } }
+        }
+      }, 0);
+    }
   });
 
   function updateSavingsField(t) {
@@ -858,6 +910,12 @@
       enqueueFetch(t); renderEditor();
     } else if (a === 'googleUvp') {
       openGoogleUvp(t);
+    } else if (a === 'condition') {
+      t.data.condition = b.dataset.val || '';
+      save(); renderStage(); renderEditor();
+    } else if (a === 'bannerPreset') {
+      t.data.banner = b.dataset.val;
+      save(); renderStage(); renderEditor();
     } else if (a === 'wasFromExpert') {
       if (t.meta.expertWas) t.data.wasPrice = t.meta.expertWas.price;
       save(); renderList(); renderStageDebounced(); renderEditor();
@@ -1329,7 +1387,7 @@ ${pages.map((p) => sheetHtml(p, opt)).join('\n')}
 
   async function checkPriceOf(id) {
     const t0 = getTag(id);
-    if (!t0 || !t0.query) return 'skip';
+    if (!t0 || !t0.query || tpl(t0).manualPrice) return 'skip';
     let r;
     try {
       r = await api('/api/lookup?q=' + encodeURIComponent(t0.query));
@@ -1339,7 +1397,7 @@ ${pages.map((p) => sheetHtml(p, opt)).join('\n')}
       return 'error';
     }
     const t = getTag(id);
-    if (!t) return 'skip';
+    if (!t || tpl(t).manualPrice) return 'skip';
     const changes = [];
     const oldPrice = t.data.price;
     if (!(Math.abs((oldPrice || 0) - r.price) < 0.005)) {
@@ -1471,7 +1529,7 @@ ${pages.map((p) => sheetHtml(p, opt)).join('\n')}
   // ---------------------------------------------------------------- Preis-Wächter
   // Liste der gedruckten Schilder für den Server (nur Schilder aus expert.de mit Menge > 0)
   function printedList(tags) {
-    return tags.filter((t) => t.query && t.qty > 0 && t.status !== 'loading' && t.status !== 'error' && t.data.price > 0).map((t) => ({
+    return tags.filter((t) => t.query && t.qty > 0 && t.status !== 'loading' && t.status !== 'error' && t.data.price > 0 && !tpl(t).manualPrice).map((t) => ({
       query: t.query, webcode: (t.meta && t.meta.webcode) || t.data.artnr || null,
       name: t.data.name, group: t.data.group, template: t.template, qty: t.qty,
       price: t.data.price, uvp: t.data.uvp,

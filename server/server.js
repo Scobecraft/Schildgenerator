@@ -301,6 +301,19 @@ app.get('/api/img', async (req, res) => {
       if (!name || !fs.existsSync(file)) return res.status(404).send('Logo nicht gefunden');
       key = `lib:${name}:${fs.statSync(file).mtimeMs}:${up}`;
       load = async () => ({ buf: fs.readFileSync(file), mime: 'image/png' });
+    } else if (req.query.photo === '1') {
+      // Produktfoto (Poser-Karte): unverändert durchreichen, nur von expert.de
+      const url = new URL(String(req.query.url || ''));
+      if (url.protocol !== 'https:' || !ALLOWED_IMG_HOSTS.includes(url.hostname)) return res.status(400).send('Host nicht erlaubt');
+      const k = 'photo:' + url.href;
+      if (!imgCache.has(k)) {
+        const r = await fetch(url.href);
+        if (!r.ok) throw new Error('Foto konnte nicht geladen werden');
+        imgCache.set(k, { buf: Buffer.from(await r.arrayBuffer()), mime: (r.headers.get('content-type') || 'image/jpeg').split(';')[0] });
+        if (imgCache.size > 300) imgCache.delete(imgCache.keys().next().value);
+      }
+      const c = imgCache.get(k);
+      return res.type(/^image\/(jpeg|png|webp)$/.test(c.mime) ? c.mime : 'image/jpeg').set('Cache-Control', 'public, max-age=86400').send(c.buf);
     } else {
       const url = new URL(String(req.query.url || ''));
       if (url.protocol !== 'https:' || !ALLOWED_IMG_HOSTS.includes(url.hostname)) return res.status(400).send('Host nicht erlaubt');

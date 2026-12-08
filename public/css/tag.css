@@ -113,3 +113,43 @@
 .pt-pdf .pt-bul li::before { content: '•'; position: absolute; left: calc(-1 * var(--ind, 1em)); top: 0; transform: scale(1.45); transform-origin: 20% 62%; }
 .pt-pdf .pt-uvp svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .pt-pdf .pt-price svg { display: block; }
+
+/* ---------------- Poser-Karte Abverkauf ---------------- */
+.pt-poser { background: #fff; color: #1d1d1b; }
+.pt-poser .pt-po-tab { position: absolute; left: 0; top: 0; width: 100%; height: 17mm; background: #fff; }
+.pt-poser .pt-po-hole { position: absolute; left: 29.5mm; top: 2.2mm; width: 40mm; height: 12mm; fill: #eceef2; stroke: none; }
+.pt-poser .pt-po-holetxt { position: absolute; left: 0; width: 100%; top: 12.9mm; text-align: center; font-size: 2.1mm; color: #a3a6ae; letter-spacing: .04em; }
+.pt-poser .pt-po-banner { overflow: visible; }
+.pt-poser .pt-po-banner-bg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 .6mm .8mm rgba(0, 0, 0, .25)); }
+.pt-poser .pt-po-btxt { position: absolute; left: 4mm; right: 4mm; top: 4.2mm; height: 17mm; color: #fff; font-family: 'PT Price', 'PT Text', sans-serif; font-style: italic; font-weight: 900; font-stretch: 74%; font-variation-settings: 'wdth' 74, 'wght' 900; font-size: 17mm; line-height: 1; white-space: nowrap; text-align: center; letter-spacing: -.01em; text-shadow: 0 .5mm 0 rgba(120, 0, 0, .35); }
+.pt-poser .pt-po-btxt span { display: inline-block; }
+.pt-poser .pt-po-bsub { position: absolute; left: 0; right: 0; top: 22.6mm; text-align: center; color: #fff; font-weight: 700; font-size: 3.6mm; letter-spacing: .12em; text-transform: uppercase; }
+.pt-poser .pt-po-cond { display: inline-flex; align-items: center; gap: 1.6mm; width: auto !important; padding: 0 3mm; border-radius: 3.5mm; font-weight: 900; font-size: 3.5mm; letter-spacing: .06em; text-transform: uppercase; color: #fff; white-space: nowrap; box-shadow: 0 .4mm .8mm rgba(0, 0, 0, .2); }
+.pt-poser .pt-po-cond.ovp { background: #0b8a3e; }
+.pt-poser .pt-po-cond.aus { background: #1f4e9c; }
+.pt-poser .pt-po-cdot { width: 2mm; height: 2mm; border-radius: 50%; background: #fff; flex: none; }
+.pt-poser .pt-po-img { display: flex; align-items: center; justify-content: center; }
+.pt-poser .pt-po-img img { max-width: 100%; max-height: 100%; object-fit: contain; filter: drop-shadow(0 1.2mm 1.4mm rgba(0, 0, 0, .18)); }
+.pt-poser .pt-po-badge { transform: rotate(-10deg); }
+.pt-poser .pt-po-badge svg { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 .6mm .8mm rgba(0, 0, 0, .3)); }
+.pt-poser .pt-po-badge-t { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; text-align: center; line-height: 1; }
+.pt-poser .pt-po-badge-t b { font-family: 'PT Price', sans-serif; font-style: italic; font-weight: 900; font-variation-settings: 'wdth' 74, 'wght' 900; font-size: 8.6mm; letter-spacing: -.02em; }
+.pt-poser .pt-po-badge-t span { font-weight: 700; font-size: 2.5mm; margin-top: .8mm; }
+.pt-poser .pt-logo { display: flex; align-items: center; }
+.pt-poser .pt-logo img { display: block; max-width: 100%; max-height: 100%; object-fit: contain; object-position: left center; }
+.pt-poser .pt-po-brand { font-weight: 900; font-size: 6mm; letter-spacing: .04em; }
+.pt-poser .pt-po-name { font-weight: 900; font-size: 5.4mm; line-height: 1.12; overflow: hidden; }
+.pt-poser .pt-po-bul { font-weight: 500; font-size: 3.5mm; line-height: 1.3; color: #3a3b40; overflow: hidden; }
+.pt-poser .pt-po-bul ul { list-style: none; margin: 0; padding: 0; }
+.pt-poser .pt-po-bul li { position: relative; padding-left: 3.6mm; }
+.pt-poser .pt-po-bul li::before { content: ''; position: absolute; left: .4mm; top: .45em; width: 1.6mm; height: 1.6mm; border-radius: 50%; background: #f4511e; }
+.pt-poser .pt-po-panel { position: absolute; left: 0; top: 166mm; width: 100%; height: 30mm; background: linear-gradient(180deg, #fff6ee, #ffe9d6); border-top: .5mm solid #f4511e; }
+.pt-poser .pt-price svg { display: block; }
+.pt-poser .pt-po-foot { position: absolute; left: 0; top: 196mm; width: 100%; height: 14mm; background: #1d1d1b; color: #fff; display: flex; align-items: flex-start; gap: 2.4mm; padding: 2mm 0 0 5mm; }
+.pt-poser .pt-po-box { width: 7mm; height: 7mm; fill: none; stroke: #ff8a00; stroke-width: 1.8; stroke-linejoin: round; flex: none; }
+.pt-poser .pt-po-ftxt { display: flex; flex-direction: column; line-height: 1.1; }
+.pt-poser .pt-po-ftxt b { font-weight: 900; font-size: 4mm; text-transform: uppercase; letter-spacing: .04em; }
+.pt-poser .pt-po-ftxt span { font-size: 3mm; color: #d6d7db; }
+.pt-poser .pt-po-artnr { font-size: 2.2mm; color: #9a9ca3; white-space: nowrap; line-height: 1; text-align: right; }
+.pt-poser .pt-po-qr { background: #fff; padding: .6mm; }
+.pt-poser .pt-po-qr img { display: block; width: 100%; height: 100%; }
